@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#070b10,#0d1117);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:white;
+overflow-x:hidden;
+}
+
+/* Floating glow */
+
+body::before{
+content:"";
+position:absolute;
+width:400px;
+height:400px;
+background:#00ff88;
+filter:blur(180px);
+opacity:0.15;
+animation:floatGlow 8s infinite alternate ease-in-out;
+}
+
+@keyframes floatGlow{
+0%{transform:translate(-120px,-120px)}
+100%{transform:translate(120px,120px)}
+}
+
+h1{
+margin-bottom:30px;
+font-weight:600;
+}
+
+/* EVENTS SECTION */
+
+.events-container{
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.event-card{
+position:relative;
+background:rgba(15,20,27,0.95);
+border:1px solid rgba(0,255,136,0.2);
+padding:25px;
+width:260px;
+border-radius:12px;
+text-align:center;
+
+box-shadow:
+0 0 25px rgba(0,255,136,0.08),
+0 15px 40px rgba(0,0,0,0.6);
+
+transition:0.3s;
+}
+
+.event-card:hover{
+transform:translateY(-6px);
+box-shadow:
+0 0 40px rgba(0,255,136,0.25),
+0 20px 50px rgba(0,0,0,0.8);
+}
+
+.event-card h3{
+margin-bottom:10px;
+font-size:18px;
+}
+
+.event-card p{
+font-size:13px;
+color:#bbb;
+margin-bottom:15px;
+}
+
+/* STATUS BADGE */
+
+.status{
+position:absolute;
+top:15px;
+right:15px;
+font-size:11px;
+padding:4px 10px;
+border-radius:20px;
+font-weight:500;
+}
+
+.status.available{
+background:#00ff88;
+color:black;
+}
+
+.status.upcoming{
+background:#222;
+color:#aaa;
+}
+
+/* BUTTON */
+
+.buy-btn{
+background:#00ff88;
+color:black;
+border:none;
+padding:10px 20px;
+border-radius:25px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.buy-btn:hover{
+box-shadow:0 0 20px rgba(0,255,136,0.7);
+transform:scale(1.05);
+}
+
+.disabled{
+background:#333;
+color:#888;
+cursor:not-allowed;
+}
+
+.disabled:hover{
+transform:none;
+box-shadow:none;
+}
+
+/* SUCCESS POPUP */
+
+.success-popup{
+position:fixed;
+bottom:-120px;
+left:25px;
+
+background:rgba(15,20,27,0.95);
+border-left:4px solid #00ff88;
+
+color:#e8e8e8;
+
+padding:16px 22px;
+border-radius:12px;
+
+display:flex;
+align-items:center;
+gap:12px;
+
+box-shadow:
+0 0 30px rgba(0,255,136,0.2),
+0 10px 30px rgba(0,0,0,0.6);
+
+transition:all 0.5s cubic-bezier(.17,.67,.38,1.38);
+
+opacity:0;
+z-index:9999;
+
+font-size:14px;
+min-width:250px;
+backdrop-filter:blur(10px);
+}
+
+.success-popup.show{
+bottom:25px;
+opacity:1;
+}
+
+.success-icon{
+font-size:18px;
+color:#00ff88;
+}
+
+.close-btn{
+width:26px;
+height:26px;
+border-radius:50%;
+border:none;
+
+background:rgba(255,255,255,0.06);
+color:#aaa;
+
+font-size:15px;
+cursor:pointer;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+transition:all 0.3s ease;
+}
+
+.close-btn:hover{
+background:#00ff88;
+color:black;
+transform:scale(1.15);
+box-shadow:0 0 15px rgba(0,255,136,0.7);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Upcoming Events</h1>
+
+<div class="events-container">
+
+<!-- AVAILABLE EVENT -->
+
+<div class="event-card">
+
+<span class="status available">Available</span>
+
+<h3>AI & Robotics Expo</h3>
+
+<p>
+Location: Mumbai <br>
+Date: 12 March 2026
+</p>
+
+<a href="/tickets">
+<button class="buy-btn">Buy Ticket</button>
+</a>
+
+</div>
+
+
+<!-- UPCOMING EVENT -->
+
+<div class="event-card">
+
+<span class="status upcoming">Upcoming</span>
+
+<h3>Green Energy Summit</h3>
+
+<p>
+Location: Pune <br>
+Date: 28 April 2026
+</p>
+
+<button class="buy-btn disabled">Coming Soon</button>
+
+</div>
+
+
+<!-- UPCOMING EVENT -->
+
+<div class="event-card">
+
+<span class="status upcoming">Upcoming</span>
+
+<h3>Startup Innovation Fair</h3>
+
+<p>
+Location: Bangalore <br>
+Date: 15 May 2026
+</p>
+
+<button class="buy-btn disabled">Coming Soon</button>
+
+</div>
+
+</div>
+
+
+<div id="successPopup" class="success-popup">
+
+<div class="success-icon">✔</div>
+
+<div class="success-text">
+Registration Successful!
+</div>
+
+<button class="close-btn" onclick="closePopup()">×</button>
+
+</div>
+
+<script>
+
+window.onload = function(){
+
+const popup = document.getElementById("successPopup");
+
+setTimeout(()=>{
+popup.classList.add("show");
+},200);
+
+setTimeout(()=>{
+popup.classList.remove("show");
+},4500);
+
+}
+
+function closePopup(){
+document.getElementById("successPopup").classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>

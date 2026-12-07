@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booth Reservation | Expo Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0e0e0e;
+    color:#fff;
+    padding:30px 15px;
+}
+
+.wrapper{
+    max-width:850px;
+    margin:auto;
+}
+
+.map-section{
+    margin-bottom:35px;
+}
+
+.map-section img{
+    width:100%;
+    max-height:240px;
+    object-fit:cover;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s ease;
+    box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+.map-section img:hover{
+    transform:scale(1.01);
+}
+
+.map-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.95);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+    opacity:0;
+    visibility:hidden;
+    transition:0.3s ease;
+}
+
+.map-overlay.show{
+    opacity:1;
+    visibility:visible;
+}
+
+.map-overlay img{
+    width:85%;
+    max-width:1000px;
+    border-radius:12px;
+}
+
+.close-map{
+    position:absolute;
+    top:20px;
+    right:35px;
+    font-size:36px;
+    color:#fff;
+    cursor:pointer;
+}
+
+.booking-panel{
+    background:#111;
+    padding:35px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+h2{
+    margin-bottom:25px;
+    font-weight:500;
+    text-align:center;
+    font-size:20px;
+}
+
+.model-selector{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.model-btn{
+    padding:10px;
+    text-align:center;
+    cursor:pointer;
+    border-radius:10px;
+    background:#1a1a1a;
+    border:1px solid #333;
+    transition:all 0.3s ease;
+    font-size:14px;
+    color:#aaa;
+}
+
+.model-btn.vip.active{
+    background:#d4af37;
+    color:#000;
+    box-shadow:0 0 18px rgba(212,175,55,0.5);
+}
+
+.model-btn.premium.active{
+    background:#2196f3;
+    color:#fff;
+    box-shadow:0 0 18px rgba(33,150,243,0.5);
+}
+
+.model-btn.basic.active{
+    background:#00e676;
+    color:#000;
+    box-shadow:0 0 18px rgba(0,230,118,0.5);
+}
+
+.preview{
+    display:none;
+    margin-bottom:20px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:all 0.3s ease;
+}
+
+.preview.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.preview img{
+    width:100%;
+    border-radius:10px;
+}
+
+.view-btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:#fff;
+    color:#000;
+    font-weight:500;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.view-btn:hover{
+    transform:translateY(-2px);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<div class="map-section">
+    <img src="static/expo_map.png" alt="Expo Map" id="expoMap">
+</div>
+
+<div class="map-overlay" id="mapOverlay">
+    <span class="close-map" onclick="closeMap()">×</span>
+    <img src="static/expo_map.png" alt="Full Expo Map">
+</div>
+
+<div class="booking-panel">
+
+<h2>Select Your Booth Model</h2>
+
+{% if registration %}
+
+<div style="background:#072a12;padding:12px;border-radius:8px;margin-bottom:16px;border:1px solid rgba(0,255,136,0.12);">
+<strong>Registration received:</strong>
+{{ registration.name }} — {{ registration.category }}
+<div style="font-size:13px;color:#b8f2d9;margin-top:6px;">We sent a confirmation to {{ registration.email or 'the provided email' }}.</div>
+</div>
+{% endif %}
+
+<div class="model-selector">
+<div class="model-btn vip" onclick="selectModel('VIP', this)">VIP</div>
+<div class="model-btn premium" onclick="selectModel('Premium', this)">Premium</div>
+<div class="model-btn basic" onclick="selectModel('Basic', this)">Basic</div>
+</div>
+
+<div class="preview" id="preview">
+<img id="stallImage" src="">
+</div>
+
+<button class="view-btn" id="viewBtn" style="display:none;">
+View Stall Details
+</button>
+
+</div>
+</div>
+
+<script>
+
+const images = {
+VIP:"static/vip.jpg",
+Premium:"static/premium.jpg",
+Basic:"static/basic.jpg"
+};
+
+function selectModel(model, element){
+
+document.querySelectorAll(".model-btn")
+.forEach(btn=>btn.classList.remove("active"));
+
+element.classList.add("active");
+
+const preview = document.getElementById("preview");
+const img = document.getElementById("stallImage");
+
+img.src = images[model];
+
+preview.style.display = "block";
+setTimeout(()=>preview.classList.add("show"),30);
+
+const btn = document.getElementById("viewBtn");
+btn.style.display = "block";
+
+btn.onclick = function(){
+
+if(model === "Premium"){
+window.location.href = "/premium";
+}
+else if(model === "VIP"){
+window.location.href = "/VIP";
+}
+else if(model === "Basic"){
+window.location.href = "/basic";
+}
+
+};
+
+}
+
+document.getElementById("expoMap").addEventListener("click", function(){
+document.getElementById("mapOverlay").classList.add("show");
+});
+
+function closeMap(){
+document.getElementById("mapOverlay").classList.remove("show");
+}
+
+document.getElementById("mapOverlay").addEventListener("click", function(e){
+if(e.target === this){
+closeMap();
+}
+});
+
+</script>
+
+</body>
+</html>

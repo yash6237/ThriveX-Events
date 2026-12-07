@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ event.name }}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    /* UPDATED: Background to darker slate/green tones */
+    background: linear-gradient(135deg, #070b10, #0d1117, #08120e);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* HERO SECTION */
+.hero{
+    padding:80px 40px;
+    text-align:center;
+    /* UPDATED: Green translucent overlay */
+    background:linear-gradient(90deg, rgba(0, 230, 118, 0.1), rgba(105, 240, 174, 0.1));
+    animation: fadeIn 1.2s ease;
+}
+
+.hero h1{
+    font-size:45px;
+    /* UPDATED: Green text gradient */
+    background:linear-gradient(90deg, #00e676, #69f0ae);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:18px;
+    opacity:0.8;
+}
+
+/* MAIN CONTAINER */
+.container{
+    max-width:1100px;
+    margin:50px auto;
+    padding:40px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-radius:15px;
+    /* UPDATED: Green-tinted shadow */
+    box-shadow:0 10px 40px rgba(0, 230, 118, 0.15);
+    animation: slideUp 1s ease;
+}
+
+/* SECTION TITLE */
+.section-title{
+    margin-top:40px;
+    margin-bottom:20px;
+    font-size:24px;
+    /* UPDATED: Neon Green color */
+    color:#00e676;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.07);
+    padding:20px;
+    border-radius:12px;
+    transition:0.3s;
+    border: 1px solid rgba(0, 230, 118, 0.1);
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    background:rgba(255,255,255,0.12);
+    /* UPDATED: Green border on hover */
+    border: 1px solid #00e676;
+}
+
+/* LIST STYLE */
+ul{
+    margin-left:20px;
+    line-height:1.7;
+}
+
+/* BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:40px;
+    padding:14px 28px;
+    /* UPDATED: Green gradient button */
+    background:linear-gradient(90deg, #00e676, #69f0ae);
+    color:black;
+    font-weight:600;
+    border-radius:8px;
+    text-decoration:none;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0, 230, 118, 0.4);
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    /* UPDATED: Stronger green glow */
+    box-shadow:0 8px 25px rgba(0, 230, 118, 0.7);
+}
+
+/* CONTACT */
+.contact{
+    margin-top:40px;
+    font-size:15px;
+    opacity:0.8;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes slideUp{
+    from{opacity:0; transform:translateY(40px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .hero h1{font-size:32px;}
+    .container{margin:20px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>{{ event.name }}</h1>
+    <p>{{ event.theme }}</p>
+</div>
+
+<div class="container">
+
+    <div class="section-title">📅 Event Details</div>
+    <div class="grid">
+        <div class="card">
+            <strong>Date:</strong>
+            <p>{{ event.date }}</p>
+        </div>
+
+        <div class="card">
+            <strong>Time:</strong>
+            <p>{{ event.time }}</p>
+        </div>
+
+        <div class="card">
+            <strong>Location:</strong>
+            <p>{{ event.location }}</p>
+        </div>
+
+        <div class="card">
+            <strong>Theme:</strong>
+            <p>{{ event.theme }}</p>
+        </div>
+    </div>
+
+    <div class="section-title">📖 About This Event</div>
+    <p style="line-height:1.8; opacity:0.9;">
+        {{ event.description }}
+    </p>
+
+    <div class="section-title">🚀 Event Highlights</div>
+    <ul>
+        <li>Live Startup Pitch Sessions</li>
+        <li>Networking with Investors & Entrepreneurs</li>
+        <li>Premium Exhibition Stalls</li>
+        <li>Tech Product Launches</li>
+        <li>Panel Discussions by Industry Experts</li>
+    </ul>
+
+    <div class="section-title">💼 Stall Categories</div>
+    <div class="grid">
+        <div class="card">
+            <h4 style="color:#00e676;">VIP Stall</h4>
+            <p>Prime location, branding banner, electricity & spotlight setup.</p>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#00e676;">Premium Stall</h4>
+            <p>Good visibility area, power supply, company display space.</p>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#00e676;">Basic Stall</h4>
+            <p>Standard booth with table & branding support.</p>
+        </div>
+    </div>
+
+    <div class="section-title">🎯 Why Participate?</div>
+    <ul>
+        <li>Increase brand visibility</li>
+        <li>Connect with potential investors</li>
+        <li>Expand business network</li>
+        <li>Showcase innovative products</li>
+        <li>Generate real business leads</li>
+    </ul>
+
+    <div class="section-title">📞 Organizer Information</div>
+    <div class="contact">
+        Organized by: <strong>Team ThriveX</strong><br>
+        Email: ThriveX07@gmail.com<br>
+        Contact: +91 8279061162
+    </div>
+
+    <a href="{{ url_for('Registration') }}" class="btn">
+        Register Now
+    </a>
+
+</div>
+
+</body>
+</html>

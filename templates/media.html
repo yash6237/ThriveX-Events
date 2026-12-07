@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#ffffff;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#222;
+}
+
+h1{
+    font-weight:600;
+}
+
+/* Success Popup - Bottom Left */
+.success-popup{
+    position:fixed;
+    bottom:-100px;
+    left:20px;
+    background:#ffffff;
+    border-left:4px solid #00c853;
+    color:#333;
+    padding:12px 18px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.12);
+    transition:all 0.4s ease;
+    opacity:0;
+    z-index:9999;
+    font-size:14px;
+    min-width:230px;
+}
+
+.success-popup.show{
+    bottom:20px;
+    opacity:1;
+}
+
+.success-icon{
+    font-size:16px;
+    color:#00c853;
+}
+
+.success-text{
+    flex:1;
+    font-weight:500;
+}
+
+/* Stylish Close Button */
+.close-btn{
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    border:none;
+    background:#f1f1f1;
+    color:#555;
+    font-size:14px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.3s ease;
+}
+
+.close-btn:hover{
+    background:#00c853;
+    color:white;
+    transform:scale(1.1);
+}
+
+.close-btn:active{
+    transform:scale(0.95);
+}
+</style>
+</head>
+<body>
+
+<h1></h1>
+
+<div id="successPopup" class="success-popup">
+    <div class="success-icon">✔</div>
+    <div class="success-text">Registration Successful!</div>
+    <button class="close-btn" onclick="closePopup()">×</button>
+</div>
+
+<script>
+window.onload = function(){
+    const popup = document.getElementById("successPopup");
+    popup.classList.add("show");
+
+    setTimeout(function(){
+        popup.classList.remove("show");
+    },4000);
+};
+
+function closePopup(){
+    document.getElementById("successPopup").classList.remove("show");
+}
+</script>
+
+</body>
+</html>

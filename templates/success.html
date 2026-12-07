@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booking Confirmed | ThriveX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#070b10,#0d1117);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:rgba(15,23,42,0.85);
+padding:45px;
+border-radius:18px;
+width:430px;
+border:1px solid rgba(0,230,118,0.3);
+box-shadow:0 20px 40px rgba(0,0,0,0.6);
+text-align:center;
+}
+
+.check{
+font-size:50px;
+color:#00e676;
+margin-bottom:15px;
+}
+
+h2{
+margin-bottom:10px;
+}
+
+.message{
+color:#94a3b8;
+margin-bottom:25px;
+}
+
+.details{
+text-align:left;
+margin-top:20px;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+margin:10px 0;
+}
+
+.label{
+color:#94a3b8;
+}
+
+.value{
+font-weight:500;
+}
+
+.btn{
+display:block;
+margin-top:30px;
+padding:12px;
+border-radius:8px;
+text-decoration:none;
+font-weight:600;
+background:#00e676;
+color:black;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#69f0ae;
+box-shadow:0 0 15px rgba(0,230,118,0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="check">✔</div>
+
+<h2>Booking Confirmed</h2>
+
+<p class="message">
+Your booth has been successfully reserved for the event.
+</p>
+
+<div class="details">
+
+<div class="row">
+<span class="label">Event</span>
+<span class="value">InnovateX Exhibition</span>
+</div>
+
+<div class="row">
+<span class="label">Seat Number</span>
+<span class="value">{{ seat }}</span>
+</div>
+
+<div class="row">
+<span class="label">Category</span>
+<span class="value">VIP Booth</span>
+</div>
+
+<div class="row">
+<span class="label">Payment ID</span>
+<span class="value">THX-2026-{{ seat }}</span>
+</div>
+
+</div>
+
+<a href="{{ url_for('exhibitorboard', seat=seat) }}" class="btn">Go to Dashboard</a>
+
+</div>
+
+</body>
+</html>

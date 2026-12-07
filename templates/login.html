@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Exhibitor Login | ThriveX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#070b10,#0d1117);
+color:white;
+}
+
+/* Login Card */
+
+.login-box{
+background:#0f1720;
+padding:40px;
+width:360px;
+border-radius:14px;
+box-shadow:0 10px 40px rgba(0,0,0,0.6);
+text-align:center;
+border:1px solid #1f3d2b;   /* green border */
+transition:0.3s;
+}
+
+/* Green hover glow */
+
+.login-box:hover{
+border-color:#22c55e;
+box-shadow:0 0 15px rgba(34,197,94,0.25);
+}
+
+/* Heading */
+
+.login-box h2{
+margin-bottom:25px;
+font-weight:500;
+letter-spacing:1px;
+}
+
+/* Inputs */
+
+.login-box input{
+width:100%;
+padding:12px;
+margin-top:6px;
+margin-bottom:18px;
+border-radius:6px;
+border:1px solid #1f3d2b;   /* greenish border */
+background:#0d1117;
+color:white;
+font-size:14px;
+outline:none;
+transition:0.3s;
+}
+
+.login-box input:focus{
+border-color:#22c55e;
+box-shadow:0 0 6px rgba(34,197,94,0.4);
+}
+
+/* Button */
+
+.login-box button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:6px;
+background:#3b82f6;
+color:white;
+font-size:15px;
+font-weight:500;
+cursor:pointer;
+transition:0.3s;
+}
+
+.login-box button:hover{
+background:#2563eb;
+transform:translateY(-1px);
+}
+
+/* Footer */
+
+.footer{
+margin-top:15px;
+font-size:13px;
+color:#9aa4af;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h2>Exhibitor Login</h2>
+
+<form method="POST">
+
+<label>Email</label>
+<input type="email" name="email" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="footer">
+ThriveX Exhibition Platform
+</div>
+
+</div>
+
+</body>
+</html>

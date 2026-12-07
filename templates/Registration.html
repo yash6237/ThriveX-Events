@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration | Elite Trade Show</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Montserrat',sans-serif}
+
+body{
+    background:linear-gradient(135deg,#070b10,#0d1117);
+    color:#fff;
+}
+
+header{
+    position:fixed;
+    top:40px;
+    right:5%;
+    padding:12px 35px;
+    background:rgba(20,25,32,0.6);
+    backdrop-filter:blur(25px);
+    border-radius:100px;
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+
+header a{
+    text-decoration:none;
+    color:#aaa;
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    transition:0.3s ease;
+}
+
+header a:hover{
+    color:#00ff88;
+}
+
+.registration-section{
+    padding:200px 8% 120px;
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+.registration-section h1{
+    font-size:58px;
+    font-weight:800;
+    letter-spacing:-2px;
+    margin-bottom:15px;
+    background:linear-gradient(90deg,#fff,#00ff88);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.registration-section p{
+    color:#555;
+    margin-bottom:70px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:12px;
+}
+
+.form-box{
+    background:rgba(15,20,27,0.95);
+    padding:70px 60px;
+    border-radius:12px;
+    border:1px solid rgba(0,255,136,0.15);
+    box-shadow:
+        0 0 80px rgba(0,255,136,0.05),
+        0 40px 100px rgba(0,0,0,0.7);
+}
+
+.input-group{
+    text-align:left;
+    margin-bottom:35px;
+}
+
+.input-group label{
+    display:block;
+    font-size:11px;
+    letter-spacing:2px;
+    color:#666;
+    margin-bottom:10px;
+    text-transform:uppercase;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid #222;
+    padding:14px 0;
+    color:#fff;
+    font-size:14px;
+    outline:none;
+    transition:0.4s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+    border-bottom:1px solid #00ff88;
+}
+
+.input-group select option{
+    background:#0f141b;
+    color:#fff;
+}
+
+.submit-btn{
+    margin-top:20px;
+    background:transparent;
+    border:1px solid #00ff88;
+    padding:16px 60px;
+    color:#00ff88;
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:3px;
+    cursor:pointer;
+    transition:0.4s ease;
+    border-radius:50px;
+}
+
+.submit-btn:hover{
+    background:#00ff88;
+    color:#000;
+    box-shadow:0 0 40px rgba(0,255,136,0.5);
+}
+
+footer{
+    text-align:center;
+    padding:60px;
+    color:#333;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+@media(max-width:992px){
+    .registration-section h1{
+        font-size:38px;
+    }
+    .form-box{
+        padding:40px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="{{ url_for('home') }}">Back to Home</a>
+</header>
+
+<section class="registration-section">
+<h1>Register For The Experience</h1>
+<p>Elite Access • Limited Capacity • Invitation Only</p>
+
+<div class="form-box">
+
+<!-- FIXED FORM ACTION -->
+<form method="POST" action="/Registration">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" name="name" required>
+</div>
+
+<div class="input-group">
+<label>Email Address</label>
+<input type="email" name="email" required>
+</div>
+
+<div class="input-group">
+<label>Create Password</label>
+<input type="password" name="password" required>
+</div>
+
+<div class="input-group">
+<label>Phone Number</label>
+<input type="tel" name="phone" required>
+</div>
+
+<div class="input-group">
+<label>Company / Brand</label>
+<input type="text" name="company">
+</div>
+
+<div class="input-group">
+<label>Category</label>
+<select name="category" required>
+<option value="">Select Category</option>
+<option value="Visitor">Visitor</option>
+<option value="Exhibitor">Exhibitor</option>
+
+<!--<option value="admin">Admin</option>-->
+</select>
+</div>
+
+<div class="input-group">
+<label>Project Details</label>
+<textarea rows="3" name="details" required></textarea>
+</div>
+
+<button type="submit" class="submit-btn">
+Secure My Spot
+</button>
+
+</form>
+</div>
+</section>
+
+<footer>
+© 2026 ThriveX TRADE SHOW EXPERIENCE
+</footer>
+
+</body>
+</html>

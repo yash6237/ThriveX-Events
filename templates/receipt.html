@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Ticket Receipt</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.receipt-box{
+    width:420px;
+    margin:100px auto;
+    padding:30px;
+    background:white;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.ticket-id{
+    color:#555;
+    margin:10px 0;
+}
+
+.qr{
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="receipt-box">
+
+<h2>Ticket Purchased Successfully</h2>
+
+<p class="ticket-id">Ticket ID: {{ticket}}</p>
+
+<p>Show this QR at the entry gate</p>
+
+<div class="qr">
+<img src="/{{qr}}" width="200">
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Booth Customization | ThriveX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#070b10,#0d1117);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.container{
+background:rgba(15,23,42,0.9);
+padding:40px;
+border-radius:14px;
+width:420px;
+border:1px solid rgba(0,230,118,0.3);
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+label{
+font-size:14px;
+color:#94a3b8;
+}
+
+input, textarea{
+padding:10px;
+border-radius:6px;
+border:none;
+background:#0f172a;
+color:white;
+font-family:'Poppins',sans-serif;
+}
+
+input:focus, textarea:focus{
+outline:1px solid #00e676;
+}
+
+textarea{
+resize:none;
+height:80px;
+}
+
+button{
+margin-top:10px;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#00e676;
+color:black;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#69f0ae;
+box-shadow:0 0 15px rgba(0,230,118,0.5);
+}
+
+/* LOGO PREVIEW */
+
+.logo-preview{
+margin-top:20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+.logo-wrapper{
+position:relative;
+width:120px;
+height:120px;
+}
+
+.logo-wrapper img{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid rgba(0,230,118,0.5);
+}
+
+/* REMOVE BUTTON */
+
+.remove-logo{
+position:absolute;
+top:-8px;
+right:-8px;
+background:#ff4d4d;
+color:white;
+width:26px;
+height:26px;
+border-radius:50%;
+border:none;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:13px;
+}
+
+.remove-logo:hover{
+background:#ff0000;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Booth Customization</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Company Name</label>
+<input type="text" name="company"
+value="{{ data['company'] if data else '' }}"
+placeholder="Enter company name" required>
+
+<label>Description</label>
+<textarea name="description"
+placeholder="Describe your company">{{ data['description'] if data else '' }}</textarea>
+
+<label>Website</label>
+<input type="url" name="website"
+value="{{ data['website'] if data else '' }}"
+placeholder="https://yourwebsite.com">
+
+<label>Upload Logo</label>
+<input type="file" name="logo" accept="image/*" onchange="previewLogo(event)">
+
+<button type="submit">Save Changes</button>
+
+</form>
+
+{% if data and data.logo %}
+<div class="logo-preview">
+
+<p style="margin-bottom:10px;">Current Logo</p>
+
+<div class="logo-wrapper">
+
+<img id="logoPreview" src="{{ url_for('static', filename='combined/' + data.logo) }}">
+
+<form action="{{ url_for('remove_logo') }}" method="POST">
+<button type="submit" class="remove-logo">✖</button>
+</form>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="logo-preview">
+
+<p style="margin-bottom:10px;">Logo Preview</p>
+
+<div class="logo-wrapper">
+<img id="logoPreview" src="{{ url_for('static', filename='default.png') }}">
+</div>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script>
+
+function previewLogo(event){
+
+const reader = new FileReader();
+
+reader.onload = function(){
+const output = document.getElementById('logoPreview');
+output.src = reader.result;
+}
+
+reader.readAsDataURL(event.target.files[0]);
+
+}
+
+</script>
+
+</body>
+</html>

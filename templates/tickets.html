@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Buy Ticket</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#070b10,#0d1117);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* floating glow */
+
+body::before{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+background:#00ff88;
+filter:blur(200px);
+opacity:0.12;
+animation:glowMove 10s infinite alternate ease-in-out;
+}
+
+@keyframes glowMove{
+0%{transform:translate(-120px,-120px)}
+100%{transform:translate(120px,120px)}
+}
+
+/* ticket card */
+
+.ticket-container{
+
+width:440px;
+
+background:rgba(15,20,27,0.95);
+
+padding:40px;
+
+border-radius:16px;
+
+border:1px solid rgba(0,255,136,0.2);
+
+box-shadow:
+0 0 35px rgba(0,255,136,0.08),
+0 25px 60px rgba(0,0,0,0.7);
+
+text-align:center;
+
+transition:0.3s;
+
+}
+
+.ticket-container:hover{
+transform:translateY(-6px);
+box-shadow:
+0 0 60px rgba(0,255,136,0.2),
+0 35px 70px rgba(0,0,0,0.8);
+}
+
+h2{
+margin-bottom:10px;
+}
+
+.event{
+color:#00ff88;
+margin-bottom:25px;
+font-size:14px;
+letter-spacing:1px;
+}
+
+/* ticket box */
+
+.ticket-box{
+
+background:#0f141b;
+
+border-radius:14px;
+
+padding:30px;
+
+border:1px solid #222;
+
+}
+
+/* price */
+
+.price{
+font-size:42px;
+color:#00ff88;
+margin-bottom:5px;
+font-weight:600;
+}
+
+.ticket-label{
+font-size:13px;
+color:#aaa;
+margin-bottom:25px;
+}
+
+/* early bird closed */
+
+.closed{
+
+background:#222;
+
+display:inline-block;
+
+padding:6px 14px;
+
+border-radius:20px;
+
+font-size:12px;
+
+margin-bottom:15px;
+
+color:#888;
+
+}
+
+/* people selector */
+
+.people-selector{
+
+margin:25px 0;
+
+}
+
+.people-selector p{
+
+font-size:13px;
+
+color:#aaa;
+
+margin-bottom:12px;
+
+}
+
+/* counter */
+
+.counter{
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:18px;
+
+background:#070b10;
+
+border:1px solid #222;
+
+border-radius:30px;
+
+padding:10px 20px;
+
+width:180px;
+
+margin:auto;
+
+}
+
+/* counter buttons */
+
+.counter button{
+
+width:34px;
+
+height:34px;
+
+border:none;
+
+border-radius:50%;
+
+background:#00ff88;
+
+color:black;
+
+font-size:18px;
+
+cursor:pointer;
+
+transition:0.25s;
+
+}
+
+.counter button:hover{
+
+transform:scale(1.15);
+
+box-shadow:0 0 15px rgba(0,255,136,0.7);
+
+}
+
+/* people number */
+
+.counter span{
+
+font-size:20px;
+
+font-weight:600;
+
+min-width:20px;
+
+text-align:center;
+
+}
+
+/* total */
+
+.total{
+
+font-size:18px;
+
+margin-top:18px;
+
+color:#00ff88;
+
+}
+
+/* button */
+
+.buy-btn{
+
+margin-top:25px;
+
+background:#00ff88;
+
+color:black;
+
+border:none;
+
+padding:14px 34px;
+
+font-size:15px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:600;
+
+transition:0.3s;
+
+}
+
+.buy-btn:hover{
+
+transform:scale(1.08);
+
+box-shadow:0 0 25px rgba(0,255,136,0.8);
+
+}
+
+/* note */
+
+.note{
+
+margin-top:15px;
+
+font-size:12px;
+
+color:#777;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="ticket-container">
+
+<h2>Event Ticket</h2>
+
+<div class="event">AI & Robotics Expo 2026</div>
+
+<div class="ticket-box">
+
+<div class="closed">Early Bird Closed</div>
+
+<div class="price">₹499</div>
+
+<div class="ticket-label">General Admission (Per Person)</div>
+
+<div class="people-selector">
+
+<p>Select Number of People</p>
+
+<div class="counter">
+
+<button onclick="decrease()">−</button>
+
+<span id="people">1</span>
+
+<button onclick="increase()">+</button>
+
+</div>
+
+</div>
+
+<div class="total">
+Total Price: ₹<span id="total">499</span>
+</div>
+
+<a id="buyLink" href="/buyticket?type=general&people=1">
+
+<button class="buy-btn">Buy Ticket</button>
+
+</a>
+
+<p class="note">
+QR digital ticket will be generated after purchase.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+let people = 1;
+const price = 499;
+
+const peopleText = document.getElementById("people");
+const totalText = document.getElementById("total");
+const link = document.getElementById("buyLink");
+
+function update(){
+
+peopleText.textContent = people;
+
+totalText.textContent = people * price;
+
+link.href = "/buyticket?type=general&people=" + people;
+
+}
+
+function increase(){
+
+people++;
+
+update();
+
+}
+
+function decrease(){
+
+if(people > 1){
+
+people--;
+
+update();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
